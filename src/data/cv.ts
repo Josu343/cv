@@ -79,7 +79,7 @@ export const cv: Cv = {
   status: 'Disponible para nuevos proyectos',
   location: 'La Paz, Bolivia',
   address: 'Entre Av. Satélite y Tarapacá, El Alto',
-  email: 'sheldoners2@gmail.com',
+  email: 'marco123445@gmail.com',
   phone: '+591 606 59447',
   whatsapp: '59160659447',
   whatsappMessage: 'Hola, vi tu CV y quiero tener una reunión contigo',
