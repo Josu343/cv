@@ -1,0 +1,21 @@
+# dependencias
+node_modules/
+
+# build
+dist/
+.astro/
+
+# entorno
+.env
+.env.*
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+
+# documentos fuente (no se publican en GitHub)
+CV_JUNIO_2026.pdf

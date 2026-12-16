@@ -1,0 +1,202 @@
+---
+import { cv } from '../data/cv';
+
+const total = cv.certGroups.reduce((count, group) => count + group.items.length, 0);
+---
+
+<section id="cursos" class="section" aria-labelledby="cursos-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">
+        <span class="kicker-num">06</span>
+        <span class="kicker-sep" aria-hidden="true">/</span>
+        Aprendizaje continuo
+      </p>
+      <h2 id="cursos-title" class="section-title">Cursos y certificaciones</h2>
+      <p class="section-sub">
+        {total} cursos y certificados agrupados por área. Despliega cada categoría para ver el detalle.
+      </p>
+    </header>
+
+    <div class="cert-list">
+      {
+        cv.certGroups.map((group, index) => (
+          <details class="cert-group card" open={index === 0}>
+            <summary>
+              <span class="cert-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.5 14-1.5 8 5-3 5 3-1.5-8" />
+                </svg>
+              </span>
+              <span class="cert-title">{group.title}</span>
+              <span class="cert-count" aria-label={`${group.items.length} certificados`}>
+                {group.items.length}
+              </span>
+              <span class="cert-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+
+            <ul class="cert-items">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cert-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cert-group {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .cert-group summary {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.15rem;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .cert-group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cert-group summary:hover {
+    background: var(--surface-2);
+  }
+
+  .cert-group[open] summary {
+    background: var(--surface-2);
+  }
+
+  .cert-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--accent-2-border);
+    border-radius: 10px;
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+  }
+
+  .cert-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cert-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .cert-count {
+    flex: none;
+    min-width: 2rem;
+    padding: 0.14rem 0.5rem;
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--accent);
+  }
+
+  .cert-chevron {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .cert-chevron svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .cert-group[open] .cert-chevron {
+    transform: rotate(180deg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .cert-items {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem 1.15rem 1.2rem;
+    border-top: 1px dashed var(--border);
+    list-style: none;
+    animation: cert-fade 0.28s ease both;
+  }
+
+  .cert-items li {
+    position: relative;
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+
+  .cert-items li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--glow-2);
+  }
+
+  @keyframes cert-fade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .cert-items {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.75rem;
+    }
+  }
+</style>

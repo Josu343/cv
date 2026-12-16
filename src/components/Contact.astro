@@ -1,0 +1,86 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="contacto" class="section" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div class="contact card">
+      <header class="section-head contact-head">
+        <p class="kicker">
+          <span class="kicker-num">07</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          Contacto
+        </p>
+        <h2 id="contacto-title" class="section-title">Hablemos</h2>
+        <p class="section-sub">{cv.contactIntro}</p>
+      </header>
+
+      <dl class="contact-grid">
+        <div class="contact-item">
+          <dt>Email</dt>
+          <dd>{cv.email}</dd>
+        </div>
+        <div class="contact-item">
+          <dt>Teléfono</dt>
+          <dd>{cv.phone}</dd>
+        </div>
+        <div class="contact-item">
+          <dt>Ubicación</dt>
+          <dd>{cv.address}, {cv.location}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    overflow: hidden;
+    padding: clamp(1.4rem, 3.2vw, 2.3rem);
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+
+  .contact-head {
+    margin-bottom: 1.6rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .contact-item {
+    min-width: 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+
+  .contact-item dt {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .contact-item dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+</style>

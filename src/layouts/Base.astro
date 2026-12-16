@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import { cv } from '../data/cv';
+import { asset } from '../lib/asset';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = cv.meta.title, description = cv.meta.description } = Astro.props;
+
+// `Astro.site` solo existe cuando se define `site` en astro.config.mjs.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL(asset('og.jpg'), Astro.site).href : asset('og.jpg');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={cv.fullName} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#070b10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <div class="bg-fx" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

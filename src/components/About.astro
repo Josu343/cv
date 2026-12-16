@@ -1,0 +1,67 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="perfil" class="section" aria-labelledby="perfil-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">
+        <span class="kicker-num">01</span>
+        <span class="kicker-sep" aria-hidden="true">/</span>
+        Sobre mí
+      </p>
+      <h2 id="perfil-title" class="section-title">Perfil profesional</h2>
+    </header>
+
+    <div class="about card">
+      <p class="about-text">{cv.profile}</p>
+
+      <div class="about-focus">
+        <p class="about-label">Tecnologías clave</p>
+        <ul class="chips">
+          {cv.focus.map((tech) => <li class="chip chip-accent">{tech}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    overflow: hidden;
+    padding: clamp(1.3rem, 3vw, 2.1rem);
+  }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+
+  .about-text {
+    font-size: clamp(1rem, 1.6vw, 1.08rem);
+    line-height: 1.8;
+    color: var(--text-soft);
+  }
+
+  .about-focus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .about-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

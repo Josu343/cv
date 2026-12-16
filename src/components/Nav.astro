@@ -1,0 +1,161 @@
+---
+const links = [
+  { href: '#perfil', label: 'Perfil' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#formacion', label: 'Formación' },
+  { href: '#aptitudes', label: 'Aptitudes' },
+  { href: '#cursos', label: 'Cursos' },
+  { href: '#contacto', label: 'Contacto', cta: true },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio">
+      <span class="brand-prompt" aria-hidden="true">~/</span><span class="brand-long">marco-mamani</span><span class="brand-short">mm</span><span class="sr-only">&nbsp;— Marco Mamani, ir al inicio</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del currículum">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class:list={{ 'nav-cta': link.cta }}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 76%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 0.55rem;
+  }
+
+  .brand {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-prompt {
+    color: var(--accent);
+    transition: color 0.2s ease;
+  }
+
+  .brand:hover .brand-prompt {
+    color: var(--accent-2);
+  }
+
+  .brand-long {
+    display: none;
+  }
+
+  .site-nav {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* En móvil el nav se desplaza en horizontal y se difumina en el borde
+     para indicar que hay más secciones; el padding final deja que el
+     último enlace (Contacto) quede completamente visible. */
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0 2.25rem 0 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
+  }
+
+  .site-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.32rem 0.66rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+    background: var(--chip-bg);
+  }
+
+  .site-nav a.nav-cta {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .site-nav a.nav-cta:hover {
+    border-color: var(--accent);
+  }
+
+  @media (min-width: 760px) {
+    .header-inner {
+      gap: 1.25rem;
+      padding-block: 0.7rem;
+    }
+
+    .brand-long {
+      display: inline;
+    }
+
+    .brand-short {
+      display: none;
+    }
+
+    .site-nav {
+      flex: none;
+      margin-left: auto;
+    }
+
+    .site-nav ul {
+      padding: 0;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+</style>

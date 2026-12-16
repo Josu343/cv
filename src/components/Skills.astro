@@ -1,0 +1,79 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="aptitudes" class="section" aria-labelledby="aptitudes-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">
+        <span class="kicker-num">05</span>
+        <span class="kicker-sep" aria-hidden="true">/</span>
+        Stack
+      </p>
+      <h2 id="aptitudes-title" class="section-title">Aptitudes y herramientas</h2>
+    </header>
+
+    <ul class="skills">
+      {
+        cv.skills.map((skill) => (
+          <li class="skill card">
+            <h3 class="skill-title">{skill.title}</h3>
+            {skill.items.length > 0 && (
+              <ul class="chips skill-items" aria-label={`Herramientas de ${skill.title}`}>
+                {skill.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill {
+    padding: 1.05rem 1.15rem;
+    transition: border-color 0.25s ease;
+  }
+
+  .skill:hover {
+    border-color: var(--border-strong);
+  }
+
+  .skill-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--text);
+  }
+
+  .skill-title::before {
+    content: '';
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.38em;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 10px var(--glow);
+  }
+
+  .skill-items {
+    margin-top: 0.75rem;
+  }
+</style>
