@@ -55,6 +55,10 @@ export interface Cv {
   address: string;
   email: string;
   phone: string;
+  /** Número de WhatsApp en formato internacional sin signos: 591 + 8 dígitos */
+  whatsapp: string;
+  /** Mensaje que se precarga en el chat de WhatsApp */
+  whatsappMessage: string;
   heroLead: string;
   profile: string;
   focus: string[];
@@ -76,7 +80,9 @@ export const cv: Cv = {
   location: 'La Paz, Bolivia',
   address: 'Entre Av. Satélite y Tarapacá, El Alto',
   email: 'sheldoners2@gmail.com',
-  phone: '78844351',
+  phone: '+591 606 59447',
+  whatsapp: '59160659447',
+  whatsappMessage: 'Hola, vi tu CV y quiero tener una reunión contigo',
 
   heroLead:
     'Construyo aplicaciones web empresariales de punta a punta con Angular, NestJS, TypeScript y PostgreSQL.',
