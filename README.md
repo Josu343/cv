@@ -40,33 +40,23 @@ npm run preview    # sirve el resultado de dist/ para revisarlo
 └─ .github/workflows/deploy.yml  Despliegue automático a GitHub Pages
 ```
 
-## Publicar en GitHub Pages
+## Publicación en GitHub Pages
 
-1. Crea un repositorio público en GitHub (por ejemplo `cv`).
-2. Abre `astro.config.mjs` y descomenta `site` y `base` con tus datos:
+El sitio está publicado en **https://josu343.github.io/cv/** desde el repositorio
+[https://github.com/Josu343/cv](https://github.com/Josu343/cv).
 
-   ```js
-   site: 'https://TU-USUARIO.github.io',
-   base: '/cv', // si el repo se llama TU-USUARIO.github.io, usa '/'
-   ```
+- `astro.config.mjs` ya tiene `site: 'https://josu343.github.io'` y `base: '/cv'`.
+- GitHub Pages está configurado con **GitHub Actions** como origen (*Settings → Pages →
+  Build and deployment → Source: GitHub Actions*), porque con Astro la carpeta raíz de
+  `main` no contiene `index.html`: el HTML se genera en `dist/`.
+- El workflow `.github/workflows/deploy.yml` construye el sitio y lo publica en cada push a
+  `main` (o manualmente desde *Actions → Deploy to GitHub Pages → Run workflow*).
 
-3. Sube el proyecto:
+Para actualizar la web: edita `src/data/cv.ts`, haz commit y push a `main`; el workflow
+reconstruye y publica automáticamente.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "CV web con Astro"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/cv.git
-   git push -u origin main
-   ```
-
-4. En GitHub entra a **Settings → Pages** y en *Build and deployment → Source* elige **GitHub Actions**.
-5. El workflow `Deploy to GitHub Pages` se ejecuta en cada push a `main` y publica el sitio en
-   `https://TU-USUARIO.github.io/cv/`.
-
-> Si el repositorio se llama `TU-USUARIO.github.io`, el sitio queda en la raíz
-> (`https://TU-USUARIO.github.io/`) y `base` debe ser `'/'`.
+> `CV_JUNIO_2026.pdf` está en `.gitignore` y no se sube al repositorio. `foto.jpg` es la
+> imagen original: la que se publica es `public/foto.webp`.
 
 ## Editar el contenido
 
